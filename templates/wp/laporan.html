@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Laporan Peringkat{% endblock %}
+{% block content %}
+<div class="lux-page-header no-print">
+  <div>
+    <div class="lux-eyebrow">Dokumen Resmi</div>
+    <h1 class="lux-page-title">Laporan Peringkat</h1>
+    <p class="lux-page-subtitle">Pratinjau laporan peringkat lokasi usaha kuliner siap ekspor CSV atau cetak PDF.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-success" href="{{ url_for('wp.ekspor_csv') }}">Ekspor CSV / Excel</a>
+    <button class="btn btn-success" onclick="window.print()">Cetak Laporan / Simpan PDF</button>
+  </div>
+</div>
+
+<div class="lux-report-sheet">
+  <div class="text-center mb-4">
+    <div class="lux-eyebrow justify-content-center mb-2 no-print">SPK Lokasi Kuliner &middot; UIN Malang</div>
+    <h1 class="h4 lux-serif mb-1">Laporan Peringkat Lokasi Usaha Kuliner</h1>
+    <div class="text-secondary">Metode Weighted Product - Kawasan UIN Malang (Validasi: Kedai Kusuma)</div>
+    <div class="small text-secondary mt-1">Dicetak {{ dicetak }} oleh {{ g.user.nama_lengkap }}</div>
+  </div>
+  <p class="small text-secondary mb-3">
+    <strong class="text-gold">Kriteria:</strong>
+    {% for k in kriteria %}{{ k.kode_kriteria }} {{ k.nama_kriteria }} ({{ k.jenis }}, bobot {{ '%g'|format(k.bobot) }}){{ '; ' if not loop.last }}{% endfor %}.
+  </p>
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Peringkat</th>
+          <th>Kode</th>
+          <th>Nama Lokasi</th>
+          <th>Vektor S</th>
+          <th>Vektor V</th>
+          <th>Status Kelayakan</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for i in peringkat %}
+        <tr>
+          <td class="lux-num fw-semibold">{{ i.peringkat }}</td>
+          <td class="lux-num">{{ i.kode_lokasi }}</td>
+          <td>{{ i.nama_lokasi }}</td>
+          <td class="lux-num">{{ '%.5f'|format(i.S) }}</td>
+          <td class="lux-num fw-semibold">{{ '%.5f'|format(i.V) }}</td>
+          <td>{{ i.kelas }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if belum_lengkap %}<p class="small text-secondary mt-3">Tidak dihitung (nilai belum lengkap): {{ belum_lengkap|map(attribute='kode_lokasi')|join(', ') }}</p>{% endif %}
+  <div class="d-flex justify-content-end mt-5">
+    <div class="text-center small text-secondary">Pimpinan,<br><br><br><br>(.................................)</div>
+  </div>
+</div>
+{% endblock %}

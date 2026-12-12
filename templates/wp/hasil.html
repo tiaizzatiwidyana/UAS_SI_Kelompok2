@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Hasil WP{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Analisis Multi-Kriteria</div>
+    <h1 class="lux-page-title">Hasil Weighted Product</h1>
+    <p class="lux-page-subtitle">Perhitungan vektor S, normalisasi vektor V, dan klasifikasi kelayakan kuartil.</p>
+  </div>
+</div>
+
+{% if belum_lengkap %}
+<div class="alert alert-warning mb-4">{{ belum_lengkap|length }} lokasi belum lengkap nilainya dan tidak dihitung:
+  <strong>{{ belum_lengkap|map(attribute='kode_lokasi')|join(', ') }}</strong></div>
+{% endif %}
+
+<div class="card mb-4">
+  <div class="card-body p-4">
+    <h2 class="h6 text-gold text-uppercase mb-3" style="letter-spacing:0.08em;">Bobot ternormalisasi (w<sub>j</sub> = bobot<sub>j</sub> / {{ '%g'|format(total_bobot) }})</h2>
+    <div class="d-flex flex-wrap gap-2">
+      {% for k in kriteria %}
+        <span class="badge text-bg-light border lux-num">{{ k.kode_kriteria }} {{ k.nama_kriteria }}: pangkat {{ '%+.4f'|format(k.pangkat) }}</span>
+      {% endfor %}
+    </div>
+    {% if batas %}
+    <hr class="lux-divider-gold my-3">
+    <p class="small text-secondary mb-2">Label berdasarkan kuartil Vektor V: Sangat Layak &ge; Q3 (<span class="lux-num text-light">{{ '%.5f'|format(batas[2]) }}</span>);
+      Layak &ge; Q2 (<span class="lux-num text-light">{{ '%.5f'|format(batas[1]) }}</span>); Cukup Layak &ge; Q1 (<span class="lux-num text-light">{{ '%.5f'|format(batas[0]) }}</span>); selain itu Kurang Layak.</p>
+    <div class="d-flex flex-wrap gap-2">
+      {% for nama, n in distribusi.items() %}<span class="badge text-bg-{{ WARNA[nama] }}">{{ nama }}: {{ n }}</span>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="lux-table-card">
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Peringkat</th>
+          <th>Kode</th>
+          <th>Lokasi</th>
+          {% for k in kriteria %}<th title="{{ k.nama_kriteria }}">{{ k.kode_kriteria }}</th>{% endfor %}
+          <th>Vektor S</th>
+          <th>Vektor V</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for i in peringkat %}
+        <tr>
+          <td><span class="lux-rank {{ 'lux-rank-' ~ i.peringkat if i.peringkat <= 3 else '' }}">{{ i.peringkat }}</span></td>
+          <td><span class="lux-code-chip">{{ i.kode_lokasi }}</span></td>
+          <td class="fw-medium">{{ i.nama_lokasi }}</td>
+          {% for x in i.skor %}<td class="lux-num text-secondary">{{ x }}</td>{% endfor %}
+          <td class="lux-num">{{ '%.5f'|format(i.S) }}</td>
+          <td class="lux-num fw-semibold text-gold">{{ '%.5f'|format(i.V) }}</td>
+          <td><span class="badge text-bg-{{ WARNA[i.kelas] }}">{{ i.kelas }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="{{ 6 + kriteria|length }}" class="text-center text-secondary py-4">Belum ada lokasi dengan nilai lengkap.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
