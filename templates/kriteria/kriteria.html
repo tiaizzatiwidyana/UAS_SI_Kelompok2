@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Kriteria{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Konfigurasi Model WP</div>
+    <h1 class="lux-page-title">Kriteria &amp; Bobot</h1>
+    <p class="lux-page-subtitle">Definisikan kriteria benefit/cost serta bobot preferensi untuk perhitungan Weighted Product.</p>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header fw-semibold">{{ 'Ubah Kriteria' if edit else 'Tambah Kriteria Baru' }}</div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('criteria.kriteria_simpan') }}" class="row g-3 align-items-end">
+      {{ csrf_field() }}
+      <input type="hidden" name="id" value="{{ edit.id if edit else '' }}">
+      <div class="col-md-1">
+        <label class="form-label">Kode</label>
+        <input class="form-control" name="kode_kriteria" value="{{ edit.kode_kriteria if edit else kode_baru }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Nama kriteria</label>
+        <input class="form-control" name="nama_kriteria" value="{{ edit.nama_kriteria if edit else '' }}" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Jenis</label>
+        <select class="form-select" name="jenis">
+          {% for j in ['benefit', 'cost'] %}<option value="{{ j }}" {{ 'selected' if edit and edit.jenis == j }}>{{ j }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Bobot</label>
+        <input class="form-control" type="number" step="any" min="0.01" name="bobot" value="{{ edit.bobot if edit else '' }}" required>
+      </div>
+      {% if not edit %}
+      <div class="col-md-2">
+        <label class="form-label">Nilai awal lokasi</label>
+        <select class="form-select" name="skala_awal">
+          <option value="">Kosongkan</option>
+          {% for s in skala %}<option value="{{ s.id }}" {{ 'selected' if s.skor == 3 }}>{{ s.skor }} - {{ s.keterangan }}</option>{% endfor %}
+        </select>
+      </div>
+      {% endif %}
+      <div class="col-md-2 d-flex gap-2">
+        <button class="btn btn-success flex-fill">{{ 'Ubah' if edit else 'Tambah' }}</button>
+        {% if edit %}<a class="btn btn-outline-secondary" href="{{ url_for('criteria.kriteria') }}">Batal</a>{% endif %}
+      </div>
+    </form>
+    <div class="form-text mt-3">Bobot dinormalisasi otomatis. "Nilai awal" mengisi kriteria baru untuk semua lokasi agar langsung bisa dihitung; perbarui lewat menu Penilaian. Jika dikosongkan, lokasi tidak dihitung sampai dinilai.</div>
+  </div>
+</div>
+
+<div class="lux-table-card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama</th>
+          <th>Jenis</th>
+          <th>Bobot</th>
+          <th>w (normal)</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for k in rows %}
+        <tr>
+          <td><span class="lux-code-chip">{{ k.kode_kriteria }}</span></td>
+          <td class="fw-medium">{{ k.nama_kriteria }}</td>
+          <td><span class="badge text-bg-{{ 'success' if k.jenis == 'benefit' else 'secondary' }}">{{ k.jenis }}</span></td>
+          <td class="lux-num">{{ '%g'|format(k.bobot) }}</td>
+          <td class="lux-num text-gold fw-semibold">{{ '%.4f'|format(k.bobot / total) }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('criteria.kriteria', edit=k.id) }}">Edit</a>
+            <form class="d-inline" method="post" action="{{ url_for('criteria.kriteria_hapus', kid=k.id) }}" onsubmit="return confirm('Hapus kriteria beserta semua nilainya?')">
+              {{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Hapus</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="3">Total bobot</th>
+          <th class="lux-num">{{ '%g'|format(total) }}</th>
+          <th colspan="2"></th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+{% endblock %}

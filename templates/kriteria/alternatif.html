@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Alternatif{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Data Kandidat Lokasi</div>
+    <h1 class="lux-page-title">Alternatif Lokasi ({{ rows|length }})</h1>
+    <p class="lux-page-subtitle">Daftar seluruh calon lokasi usaha kuliner sekitar kampus yang dievaluasi.</p>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header fw-semibold">{{ 'Ubah Alternatif Lokasi' if edit else 'Tambah Alternatif Baru' }}</div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('criteria.alternatif_simpan') }}" class="row g-3">
+      {{ csrf_field() }}
+      <input type="hidden" name="id" value="{{ edit.id if edit else '' }}">
+      <div class="col-md-2">
+        <input class="form-control" name="kode_lokasi" aria-label="Kode" value="{{ edit.kode_lokasi if edit else kode_baru }}" required>
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" name="nama_lokasi" placeholder="Nama lokasi" value="{{ edit.nama_lokasi if edit else '' }}" required>
+      </div>
+      <div class="col-md-5">
+        <input class="form-control" name="alamat_keterangan" placeholder="Alamat / keterangan" value="{{ edit.alamat_keterangan if edit else '' }}">
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button class="btn btn-success flex-fill">{{ 'Ubah' if edit else 'Tambah' }}</button>
+        {% if edit %}<a class="btn btn-outline-secondary" href="{{ url_for('criteria.alternatif') }}">Batal</a>{% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="lux-table-card">
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Nama lokasi</th>
+          <th>Alamat / keterangan</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for a in rows %}
+        <tr>
+          <td><span class="lux-code-chip">{{ a.kode_lokasi }}</span></td>
+          <td class="fw-medium">{{ a.nama_lokasi }}</td>
+          <td class="text-secondary">{{ a.alamat_keterangan }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-success" href="{{ url_for('criteria.nilai_form', aid=a.id) }}">Nilai</a>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('criteria.alternatif', edit=a.id) }}">Edit</a>
+            <form class="d-inline" method="post" action="{{ url_for('criteria.alternatif_hapus', aid=a.id) }}" onsubmit="return confirm('Hapus lokasi ini?')">
+              {{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Hapus</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Nilai {{ alt.kode_lokasi }}{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Formulir Penilaian Lokasi</div>
+    <h1 class="lux-page-title">{{ alt.kode_lokasi }} - {{ alt.nama_lokasi }}</h1>
+    <p class="lux-page-subtitle">{{ alt.alamat_keterangan }}</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-4">
+    <form method="post">
+      {{ csrf_field() }}
+      {% for k in kriteria %}
+      <div class="row mb-3 pb-3 border-bottom" style="border-color: var(--lux-border) !important;">
+        <label class="col-md-5 col-form-label d-flex flex-wrap align-items-center gap-2" for="k{{ k.id }}">
+          <span class="text-light fw-semibold">{{ k.kode_kriteria }} - {{ k.nama_kriteria }}</span>
+          <span class="badge text-bg-{{ 'success' if k.jenis == 'benefit' else 'secondary' }}">{{ k.jenis }}</span>
+        </label>
+        <div class="col-md-7">
+          <select class="form-select" id="k{{ k.id }}" name="k{{ k.id }}" required>
+            <option value="">-- pilih --</option>
+            {% for s in skala %}<option value="{{ s.id }}" {{ 'selected' if nilai.get(k.id) == s.id }}>{{ s.skor }} - {{ s.keterangan }}</option>{% endfor %}
+          </select>
+          {% if k.jenis == 'cost' %}<div class="form-text">Kriteria cost: skor menyatakan besarnya. Skor tertinggi = paling mahal/ketat (merugikan).</div>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+      <div class="d-flex flex-wrap gap-2 pt-2">
+        <button class="btn btn-success px-4">Simpan</button>
+        <a class="btn btn-outline-secondary px-4" href="{{ url_for('criteria.penilaian') }}">Kembali</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

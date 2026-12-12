@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Penilaian{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Matriks Evaluasi</div>
+    <h1 class="lux-page-title">Input Penilaian</h1>
+    <p class="lux-page-subtitle">Pantau kelengkapan skor setiap lokasi dan perbarui nilai kriteria secara langsung.</p>
+  </div>
+</div>
+
+<div class="lux-table-card">
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Kode</th>
+          <th>Lokasi</th>
+          <th>Kelengkapan</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for a in rows %}
+        <tr>
+          <td><span class="lux-code-chip">{{ a.kode_lokasi }}</span></td>
+          <td class="fw-medium">{{ a.nama_lokasi }}</td>
+          <td><span class="badge text-bg-{{ 'success' if a.terisi == total else 'warning' }} lux-num">{{ a.terisi }}/{{ total }}</span></td>
+          <td class="text-end"><a class="btn btn-sm btn-outline-success" href="{{ url_for('criteria.nilai_form', aid=a.id) }}">Isi / ubah nilai</a></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
