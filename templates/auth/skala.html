@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Skala Penilaian{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Parameter Penilaian</div>
+    <h1 class="lux-page-title">Skala Penilaian</h1>
+    <p class="lux-page-subtitle">Kelola rentang skor numerik dan keterangan tingkat kelayakan evaluasi.</p>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header fw-semibold">{{ 'Ubah Skala Penilaian' if edit else 'Tambah Skala Baru' }}</div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('auth.skala_simpan') }}" class="row g-3">
+      {{ csrf_field() }}
+      <input type="hidden" name="id" value="{{ edit.id if edit else '' }}">
+      <div class="col-md-2">
+        <input class="form-control" type="number" min="1" max="100" name="skor" placeholder="Skor" value="{{ edit.skor if edit else '' }}" required>
+      </div>
+      <div class="col-md-7">
+        <input class="form-control" name="keterangan" placeholder="Keterangan" value="{{ edit.keterangan if edit else '' }}" required>
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button class="btn btn-success flex-fill">{{ 'Ubah' if edit else 'Tambah' }}</button>
+        {% if edit %}<a class="btn btn-outline-secondary" href="{{ url_for('auth.skala') }}">Batal</a>{% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="lux-table-card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Skor</th>
+          <th>Keterangan</th>
+          <th>Dipakai</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for s in rows %}
+        <tr>
+          <td><span class="lux-code-chip">{{ s.skor }}</span></td>
+          <td class="fw-medium">{{ s.keterangan }}</td>
+          <td><span class="badge text-bg-secondary lux-num">{{ s.dipakai }} nilai</span></td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('auth.skala', edit=s.id) }}">Edit</a>
+            <form class="d-inline" method="post" action="{{ url_for('auth.skala_hapus', sid=s.id) }}" onsubmit="return confirm('Hapus skala ini?')">
+              {{ csrf_field() }}<button class="btn btn-sm btn-outline-danger" {{ 'disabled' if s.dipakai }}>Hapus</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

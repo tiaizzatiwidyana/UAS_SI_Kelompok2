@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Kelola User{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Administrasi Akses</div>
+    <h1 class="lux-page-title">Kelola User</h1>
+    <p class="lux-page-subtitle">Atur akun pengguna dan hak akses peran (admin, penilai, pimpinan).</p>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header fw-semibold">{{ 'Ubah Data User' if edit else 'Tambah User Baru' }}</div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('auth.users_simpan') }}" class="row g-3">
+      {{ csrf_field() }}
+      <input type="hidden" name="id" value="{{ edit.id if edit else '' }}">
+      <div class="col-md-3">
+        <input class="form-control" name="username" placeholder="Username" value="{{ edit.username if edit else '' }}" required>
+      </div>
+      <div class="col-md-3">
+        <input class="form-control" name="nama_lengkap" placeholder="Nama lengkap" value="{{ edit.nama_lengkap if edit else '' }}" required>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" name="role" aria-label="Role">
+          {% for r in roles %}<option value="{{ r }}" {{ 'selected' if edit and edit.role == r }}>{{ r }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <input class="form-control" type="password" name="password" autocomplete="new-password"
+          placeholder="{{ 'Password (opsional)' if edit else 'Password' }}" {{ '' if edit else 'required' }}>
+      </div>
+      <div class="col-md-2 d-flex gap-2">
+        <button class="btn btn-success flex-fill">{{ 'Ubah' if edit else 'Tambah' }}</button>
+        {% if edit %}<a class="btn btn-outline-secondary" href="{{ url_for('auth.users') }}">Batal</a>{% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="lux-table-card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Nama lengkap</th>
+          <th>Role</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for u in rows %}
+        <tr>
+          <td class="fw-semibold">{{ u.username }}</td>
+          <td>{{ u.nama_lengkap }}</td>
+          <td><span class="lux-role-badge">{{ u.role }}</span></td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('auth.users', edit=u.id) }}">Edit</a>
+            {% if u.id != g.user.id %}
+            <form class="d-inline" method="post" action="{{ url_for('auth.users_hapus', uid=u.id) }}" onsubmit="return confirm('Hapus user ini?')">
+              {{ csrf_field() }}<button class="btn btn-sm btn-outline-danger">Hapus</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

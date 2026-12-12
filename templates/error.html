@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Kesalahan {{ kode }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center py-5">
+  <div class="col-md-7 col-lg-5">
+    <div class="card lux-auth-card text-center">
+      <div class="card-body p-4 p-sm-5">
+        <div class="lux-eyebrow justify-content-center mb-2">Pemberitahuan Sistem</div>
+        <h1 class="display-3 lux-serif text-gold mb-2">{{ kode }}</h1>
+        <p class="text-secondary mb-4">{{ pesan }}</p>
+        <a class="btn btn-success px-4" href="{{ url_for('dashboard') }}">Kembali ke beranda</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

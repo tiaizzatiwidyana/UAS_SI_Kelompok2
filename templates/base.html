@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SPK Lokasi Kuliner{% endblock %} - SPK Lokasi Kuliner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/luxury-dark.css') }}">
+</head>
+<body class="lux-body">
+<nav class="navbar navbar-expand-xl navbar-dark sticky-top lux-navbar no-print">
+  <div class="container">
+    <a class="navbar-brand lux-brand me-xl-4" href="{{ url_for('dashboard') }}">
+      <span class="lux-brand-crest" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77l-6.18 3.23L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+      </span>
+      <span class="lux-brand-text">
+        <span class="lux-brand-title">SPK Lokasi Kuliner</span>
+        <span class="lux-brand-sub">WP &amp; ML</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto my-2 my-xl-0">
+        {% if g.user %}
+          {% if g.user.role == 'admin' %}
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'auth.users' }}" href="{{ url_for('auth.users') }}">User</a></li>
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'auth.skala' }}" href="{{ url_for('auth.skala') }}">Skala</a></li>
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'criteria.kriteria' }}" href="{{ url_for('criteria.kriteria') }}">Kriteria</a></li>
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'criteria.alternatif' }}" href="{{ url_for('criteria.alternatif') }}">Alternatif</a></li>
+          {% endif %}
+          {% if g.user.role in ['admin', 'penilai'] %}
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint in ['criteria.penilaian', 'criteria.nilai_form'] }}" href="{{ url_for('criteria.penilaian') }}">Penilaian</a></li>
+          {% endif %}
+          <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'wp.hasil' }}" href="{{ url_for('wp.hasil') }}">Hasil WP</a></li>
+          {% if g.user.role in ['admin', 'pimpinan'] %}
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'wp.laporan' }}" href="{{ url_for('wp.laporan') }}">Laporan</a></li>
+          {% endif %}
+          {% if g.user.role == 'admin' %}
+            <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'ml.evaluasi_page' }}" href="{{ url_for('ml.evaluasi_page') }}">Evaluasi ML</a></li>
+          {% endif %}
+        {% endif %}
+        <li class="nav-item"><a class="nav-link {{ 'active' if request.endpoint == 'ml.mode_pengguna' }}" href="{{ url_for('ml.mode_pengguna') }}">Mode Pengguna</a></li>
+      </ul>
+      <div class="d-flex flex-wrap align-items-center gap-2 pt-2 pt-xl-0">
+        {% if g.user %}
+          <div class="lux-user-pill">
+            <span class="fw-medium">{{ g.user.nama_lengkap }}</span>
+            <span class="lux-role-badge">{{ g.user.role }}</span>
+          </div>
+          <form method="post" action="{{ url_for('auth.logout') }}" class="m-0">
+            {{ csrf_field() }}
+            <button class="lux-btn-logout">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Keluar</span>
+            </button>
+          </form>
+        {% else %}
+          <a class="btn btn-sm btn-outline-light px-3" href="{{ url_for('auth.login') }}">Masuk</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="container py-4 lux-main">
+  {% for kategori, teks in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ kategori }} no-print mb-3">{{ teks }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="lux-footer no-print mt-auto">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span>SPK Pemilihan Lokasi Kuliner &bull; Weighted Product &amp; Machine Learning</span>
+    <span class="text-gold">Studi Kasus: Kawasan UIN Malang (Validasi: Kedai Kusuma)</span>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

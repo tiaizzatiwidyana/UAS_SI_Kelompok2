@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block content %}
+<section class="lux-hero mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+      <div class="lux-eyebrow">Sistem Pendukung Keputusan &middot; Weighted Product &amp; ML</div>
+      <h1 class="lux-hero-title">Pemilihan Lokasi Usaha Kuliner Sekitar Kampus</h1>
+      <p class="text-secondary mb-4">Studi Kasus: Kawasan UIN Malang (Validasi: Kedai Kusuma)</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-success px-3" href="{{ url_for('wp.hasil') }}">Lihat Hasil WP</a>
+        <a class="btn btn-outline-success px-3" href="{{ url_for('ml.mode_pengguna') }}">Mode Pengguna</a>
+        {% if g.user and g.user.role == 'admin' %}
+          <a class="btn btn-outline-secondary px-3" href="{{ url_for('ml.evaluasi_page') }}">Evaluasi ML</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="lux-hero-spotlight">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="lux-eyebrow" style="font-size:0.68rem;">Lokasi Peringkat #1</span>
+          {% if teratas %}
+            <span class="lux-rank lux-rank-1">#{{ teratas[0].peringkat }}</span>
+          {% endif %}
+        </div>
+        {% if teratas %}
+          <div class="mb-1">
+            <span class="lux-code-chip me-1">{{ teratas[0].kode_lokasi }}</span>
+            <span class="badge text-bg-{{ WARNA[teratas[0].kelas] }}">{{ teratas[0].kelas }}</span>
+          </div>
+          <div class="h5 lux-serif text-light mb-2">{{ teratas[0].nama_lokasi }}</div>
+          <div class="d-flex align-items-baseline justify-content-between pt-2 border-top" style="border-color: var(--lux-border) !important;">
+            <span class="small text-secondary">Vektor V</span>
+            <span class="fw-bold text-gold lux-num">{{ '%.5f'|format(teratas[0].V) }}</span>
+          </div>
+        {% else %}
+          <div class="text-secondary small">Belum ada lokasi bernilai lengkap untuk diperingkatkan.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 mb-4">
+  {% for nama, n in jumlah.items() %}
+  <div class="col-6 col-md-3">
+    <div class="lux-kpi-card">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span class="lux-kpi-icon" aria-hidden="true">
+          {% if 'Alternatif' in nama %}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          {% elif 'Kriteria' in nama %}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          {% elif 'Skala' in nama %}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          {% else %}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          {% endif %}
+        </span>
+        <span class="small text-secondary text-uppercase" style="letter-spacing:0.08em;font-size:0.68rem;">Total</span>
+      </div>
+      <div class="lux-kpi-value mb-1">{{ n }}</div>
+      <div class="lux-kpi-label">{{ nama }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div>
+      <div class="fw-semibold lux-serif fs-5 mb-0">5 lokasi teratas (WP)</div>
+      <div class="small text-secondary">Peringkat tertinggi berdasarkan nilai preferensi Vektor V</div>
+    </div>
+    <a class="btn btn-sm btn-outline-success" href="{{ url_for('wp.hasil') }}">Lihat Semua Peringkat</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th style="width:72px;">#</th>
+          <th>Lokasi</th>
+          <th class="text-end">Vektor V</th>
+          <th class="text-end">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for i in teratas %}
+        <tr>
+          <td>
+            <span class="lux-rank {{ 'lux-rank-' ~ i.peringkat if i.peringkat <= 3 else '' }}">{{ i.peringkat }}</span>
+          </td>
+          <td>
+            <span class="lux-code-chip me-2">{{ i.kode_lokasi }}</span>
+            <span class="fw-medium">{{ i.nama_lokasi }}</span>
+          </td>
+          <td class="text-end lux-num fw-semibold text-gold">{{ '%.5f'|format(i.V) }}</td>
+          <td class="text-end"><span class="badge text-bg-{{ WARNA[i.kelas] }}">{{ i.kelas }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="text-center text-secondary py-4">Belum ada data lengkap.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
