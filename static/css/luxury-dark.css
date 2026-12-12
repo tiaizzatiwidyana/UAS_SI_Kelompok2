@@ -1,0 +1,928 @@
+/* ==========================================================================
+   SPK Kuliner WP + ML — Dark Classic Luxury Theme ("Obsidian & Amber Brass")
+   ========================================================================== */
+
+:root {
+  --lux-bg: #0f1115;
+  --lux-bg-elevated: #14171d;
+  --lux-surface: #171a21;
+  --lux-surface-2: #1d212b;
+  --lux-surface-hover: #232834;
+
+  --lux-gold: #d4af37;
+  --lux-gold-light: #e7c863;
+  --lux-gold-dark: #a68520;
+  --lux-gold-muted: rgba(212, 175, 55, 0.14);
+  --lux-gold-border: rgba(212, 175, 55, 0.24);
+  --lux-gold-border-strong: rgba(212, 175, 55, 0.45);
+
+  --lux-text: #f3f1ec;
+  --lux-text-secondary: #a6acb8;
+  --lux-text-muted: #788090;
+  --lux-border: rgba(255, 255, 255, 0.08);
+  --lux-border-strong: rgba(255, 255, 255, 0.14);
+
+  --lux-emerald-bg: rgba(16, 185, 129, 0.14);
+  --lux-emerald-text: #6ee7b7;
+  --lux-emerald-border: rgba(52, 211, 153, 0.35);
+
+  --lux-sapphire-bg: rgba(56, 189, 248, 0.13);
+  --lux-sapphire-text: #7dd3fc;
+  --lux-sapphire-border: rgba(56, 189, 248, 0.35);
+
+  --lux-amber-bg: rgba(245, 158, 11, 0.14);
+  --lux-amber-text: #fcd34d;
+  --lux-amber-border: rgba(251, 191, 36, 0.35);
+
+  --lux-ruby-bg: rgba(244, 63, 94, 0.14);
+  --lux-ruby-text: #fda4af;
+  --lux-ruby-border: rgba(251, 113, 133, 0.35);
+
+  --lux-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --lux-font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --lux-radius: 14px;
+  --lux-radius-sm: 10px;
+  --lux-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.72);
+  --lux-shadow-gold: 0 12px 32px -14px rgba(212, 175, 55, 0.22);
+}
+
+/* Override Bootstrap 5.3 dark tokens cleanly */
+[data-bs-theme="dark"] {
+  --bs-body-bg: var(--lux-bg);
+  --bs-body-color: var(--lux-text);
+  --bs-secondary-color: var(--lux-text-secondary);
+  --bs-tertiary-bg: var(--lux-surface-2);
+  --bs-border-color: var(--lux-border);
+  --bs-link-color: var(--lux-gold-light);
+  --bs-link-hover-color: #f3dc8a;
+  --bs-body-font-family: var(--lux-font-sans);
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--lux-bg);
+  color: var(--lux-text);
+  font-family: var(--lux-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.lux-body {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(212, 175, 55, 0.085), transparent 70%),
+    radial-gradient(circle at 12% 85%, rgba(212, 175, 55, 0.035), transparent 45%),
+    radial-gradient(circle at 88% 35%, rgba(99, 102, 241, 0.035), transparent 40%);
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+}
+
+main.lux-main {
+  flex: 1 0 auto;
+}
+
+/* Typography */
+.lux-serif,
+h1, .h1,
+.lux-page-title {
+  font-family: var(--lux-font-serif);
+  letter-spacing: -0.01em;
+}
+
+h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+  color: var(--lux-text);
+}
+
+.lux-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lux-gold-light);
+}
+
+.lux-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--lux-gold), transparent);
+}
+
+.lux-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--lux-border);
+  position: relative;
+}
+
+.lux-page-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 96px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--lux-gold), transparent);
+}
+
+.lux-page-title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  color: var(--lux-text);
+  margin: 0;
+}
+
+.lux-page-subtitle {
+  color: var(--lux-text-secondary);
+  font-size: 0.92rem;
+  margin: 0.3rem 0 0;
+}
+
+.lux-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.lux-divider-gold {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--lux-gold-border-strong), transparent);
+  margin: 1.5rem 0;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Glassmorphism Navbar
+   ========================================================================== */
+.lux-navbar {
+  background: rgba(15, 17, 21, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--lux-gold-border);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.85);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  z-index: 1030;
+}
+
+.lux-navbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, var(--lux-gold-dark) 25%, var(--lux-gold-light) 50%, var(--lux-gold-dark) 75%, transparent 95%);
+  opacity: 0.85;
+}
+
+.lux-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--lux-text) !important;
+}
+
+.lux-brand-crest {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05));
+  border: 1px solid var(--lux-gold-border-strong);
+  color: var(--lux-gold-light);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.lux-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.lux-brand-title {
+  font-family: var(--lux-font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--lux-text);
+  letter-spacing: 0.01em;
+}
+
+.lux-brand-sub {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+}
+
+.lux-navbar .navbar-nav {
+  gap: 0.22rem;
+}
+
+.lux-navbar .nav-link {
+  color: var(--lux-text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 0.48rem 0.78rem !important;
+  border-radius: 8px;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.lux-navbar .nav-link:hover,
+.lux-navbar .nav-link:focus-visible {
+  color: var(--lux-gold-light);
+  background-color: rgba(212, 175, 55, 0.08);
+}
+
+.lux-navbar .nav-link.active {
+  color: var(--lux-gold-light) !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.05));
+  border-color: var(--lux-gold-border);
+}
+
+.lux-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--lux-border-strong);
+  font-size: 0.83rem;
+  color: var(--lux-text);
+}
+
+.lux-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--lux-gold-muted);
+  color: var(--lux-gold-light);
+  border: 1px solid var(--lux-gold-border);
+}
+
+.lux-role-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lux-gold-light);
+}
+
+.lux-btn-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--lux-ruby-text);
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(251, 113, 133, 0.28);
+  transition: all 0.18s ease;
+}
+
+.lux-btn-logout:hover {
+  color: #fff;
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(251, 113, 133, 0.55);
+  box-shadow: 0 6px 18px -8px rgba(244, 63, 94, 0.45);
+}
+
+.navbar-toggler {
+  border-color: var(--lux-gold-border);
+  padding: 0.35rem 0.55rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.22);
+}
+
+/* ==========================================================================
+   Cards, Hero & KPI Elements
+   ========================================================================== */
+.card,
+.lux-card {
+  background: linear-gradient(180deg, rgba(28, 32, 42, 0.92), rgba(21, 24, 31, 0.96));
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  box-shadow: var(--lux-shadow);
+  color: var(--lux-text);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-header {
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--lux-border);
+  color: var(--lux-text);
+  padding: 0.95rem 1.25rem;
+  border-top-left-radius: var(--lux-radius) !important;
+  border-top-right-radius: var(--lux-radius) !important;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+/* Hero Banner */
+.lux-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(212, 175, 55, 0.18), transparent 48%),
+    radial-gradient(circle at 10% 90%, rgba(212, 175, 55, 0.08), transparent 40%),
+    linear-gradient(135deg, #171b24 0%, #11141a 55%, #161922 100%);
+  border: 1px solid var(--lux-gold-border);
+  box-shadow: var(--lux-shadow), var(--lux-shadow-gold);
+}
+
+.lux-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--lux-gold), transparent);
+  opacity: 0.7;
+}
+
+.lux-hero-title {
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--lux-text);
+  margin: 0.5rem 0 0.65rem;
+}
+
+.lux-hero-spotlight {
+  background: rgba(15, 17, 21, 0.68);
+  border: 1px solid var(--lux-gold-border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  backdrop-filter: blur(10px);
+}
+
+/* KPI Cards */
+.lux-kpi-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(28, 33, 43, 0.95), rgba(19, 22, 29, 0.98));
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  padding: 1.2rem 1.25rem;
+  height: 100%;
+  box-shadow: var(--lux-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lux-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--lux-gold-border-strong);
+  box-shadow: var(--lux-shadow), var(--lux-shadow-gold);
+}
+
+.lux-kpi-card::after {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--lux-gold), transparent);
+  opacity: 0.45;
+}
+
+.lux-kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lux-gold-muted);
+  border: 1px solid var(--lux-gold-border);
+  color: var(--lux-gold-light);
+}
+
+.lux-kpi-value {
+  font-family: var(--lux-font-serif);
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--lux-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.lux-kpi-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--lux-text-secondary);
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+.lux-table-card {
+  background: linear-gradient(180deg, rgba(25, 29, 38, 0.94), rgba(19, 22, 28, 0.98));
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  box-shadow: var(--lux-shadow);
+  overflow: hidden;
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--lux-text);
+  --bs-table-border-color: var(--lux-border);
+  --bs-table-hover-bg: rgba(212, 175, 55, 0.06);
+  --bs-table-hover-color: var(--lux-text);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+  --bs-table-striped-color: var(--lux-text);
+  margin-bottom: 0;
+}
+
+.table.bg-white {
+  background-color: transparent !important;
+}
+
+.table > thead th {
+  background-color: rgba(15, 17, 21, 0.55);
+  color: var(--lux-gold-light);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--lux-gold-border);
+  padding: 0.85rem 0.95rem;
+  white-space: nowrap;
+}
+
+.table > tbody td,
+.table > tbody th {
+  padding: 0.8rem 0.95rem;
+  border-bottom: 1px solid var(--lux-border);
+  vertical-align: middle;
+  color: var(--lux-text);
+}
+
+.table-sm > thead th {
+  padding: 0.7rem 0.8rem;
+}
+
+.table-sm > tbody td,
+.table-sm > tbody th {
+  padding: 0.62rem 0.8rem;
+}
+
+.table > tfoot th,
+.table > tfoot td {
+  background-color: rgba(212, 175, 55, 0.07);
+  color: var(--lux-gold-light);
+  border-top: 1px solid var(--lux-gold-border);
+  padding: 0.78rem 0.95rem;
+}
+
+.table > tbody tr:last-child > td,
+.table > tbody tr:last-child > th {
+  border-bottom: 0;
+}
+
+.table > tbody tr:hover > td {
+  background-color: rgba(212, 175, 55, 0.045);
+}
+
+.table-bordered > :not(caption) > * > * {
+  border-color: var(--lux-border);
+}
+
+.table-success,
+td.table-success {
+  --bs-table-bg: rgba(16, 185, 129, 0.18) !important;
+  --bs-table-color: #a7f3d0 !important;
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  color: #a7f3d0 !important;
+  font-weight: 700;
+}
+
+/* Rank medals */
+.lux-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.45rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--lux-border-strong);
+  color: var(--lux-text-secondary);
+}
+
+.lux-rank-1 {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.32), rgba(212, 175, 55, 0.1));
+  border-color: var(--lux-gold);
+  color: var(--lux-gold-light);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.2);
+}
+
+.lux-rank-2 {
+  background: rgba(203, 213, 225, 0.14);
+  border-color: rgba(203, 213, 225, 0.45);
+  color: #e2e8f0;
+}
+
+.lux-rank-3 {
+  background: rgba(217, 119, 6, 0.18);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+.lux-code-chip {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--lux-gold-border);
+  color: var(--lux-gold-light);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  border-radius: var(--lux-radius-sm);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.01em;
+  transition: all 0.18s ease;
+}
+
+.btn-sm {
+  border-radius: 8px;
+  font-size: 0.8rem;
+  padding: 0.32rem 0.68rem;
+}
+
+/* Primary Gold Action (.btn-success preserved for backend compatibility) */
+.btn-success {
+  background: linear-gradient(135deg, #e5c358 0%, #d4af37 52%, #b58f24 100%);
+  border: 1px solid rgba(231, 200, 99, 0.7);
+  color: #101216 !important;
+  box-shadow: 0 8px 20px -10px rgba(212, 175, 55, 0.65);
+}
+
+.btn-success:hover,
+.btn-success:focus-visible {
+  background: linear-gradient(135deg, #f0d270 0%, #dfc04d 55%, #c59d2c 100%);
+  border-color: #f0d270;
+  color: #0b0d10 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -10px rgba(212, 175, 55, 0.8);
+}
+
+.btn-success:active {
+  transform: translateY(0);
+}
+
+/* Gold Outline Action */
+.btn-outline-success {
+  color: var(--lux-gold-light);
+  border-color: var(--lux-gold-border-strong);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.btn-outline-success:hover,
+.btn-outline-success:focus-visible {
+  color: #101216;
+  background: var(--lux-gold);
+  border-color: var(--lux-gold);
+}
+
+.btn-outline-primary {
+  color: var(--lux-sapphire-text);
+  border-color: var(--lux-sapphire-border);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.btn-outline-primary:hover {
+  color: #08121f;
+  background: #7dd3fc;
+  border-color: #7dd3fc;
+}
+
+.btn-outline-danger {
+  color: var(--lux-ruby-text);
+  border-color: var(--lux-ruby-border);
+  background: rgba(244, 63, 94, 0.06);
+}
+
+.btn-outline-danger:hover {
+  color: #fff;
+  background: #e11d48;
+  border-color: #e11d48;
+}
+
+.btn-outline-danger:disabled {
+  opacity: 0.35;
+}
+
+.btn-outline-secondary {
+  color: var(--lux-text-secondary);
+  border-color: var(--lux-border-strong);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-outline-secondary:hover {
+  color: var(--lux-text);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-outline-light {
+  color: var(--lux-gold-light);
+  border-color: var(--lux-gold-border-strong);
+}
+
+.btn-outline-light:hover {
+  color: #101216;
+  background: var(--lux-gold);
+  border-color: var(--lux-gold);
+}
+
+/* ==========================================================================
+   Forms & Inputs
+   ========================================================================== */
+.form-label,
+.col-form-label {
+  color: var(--lux-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  background-color: #11141b;
+  border: 1px solid var(--lux-border-strong);
+  color: var(--lux-text);
+  border-radius: var(--lux-radius-sm);
+  padding: 0.55rem 0.85rem;
+  font-size: 0.92rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.form-select {
+  padding-right: 2.25rem;
+}
+
+.form-control::placeholder {
+  color: var(--lux-text-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #131720;
+  color: var(--lux-text);
+  border-color: var(--lux-gold);
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.18);
+}
+
+.form-select option {
+  background-color: #171a21;
+  color: var(--lux-text);
+}
+
+.form-text {
+  color: var(--lux-text-muted);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Status Badges (Sangat Layak, Layak, Cukup Layak, Kurang Layak, etc.)
+   ========================================================================== */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.4em 0.72em;
+  border-radius: 999px;
+}
+
+/* Sangat Layak */
+.badge.text-bg-success {
+  background-color: var(--lux-emerald-bg) !important;
+  color: var(--lux-emerald-text) !important;
+  border: 1px solid var(--lux-emerald-border);
+}
+
+/* Layak */
+.badge.text-bg-primary {
+  background-color: var(--lux-sapphire-bg) !important;
+  color: var(--lux-sapphire-text) !important;
+  border: 1px solid var(--lux-sapphire-border);
+}
+
+/* Cukup Layak */
+.badge.text-bg-warning {
+  background-color: var(--lux-amber-bg) !important;
+  color: var(--lux-amber-text) !important;
+  border: 1px solid var(--lux-amber-border);
+}
+
+/* Kurang Layak */
+.badge.text-bg-danger {
+  background-color: var(--lux-ruby-bg) !important;
+  color: var(--lux-ruby-text) !important;
+  border: 1px solid var(--lux-ruby-border);
+}
+
+/* Cost / Neutral */
+.badge.text-bg-secondary {
+  background-color: rgba(148, 163, 184, 0.14) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+/* Criterion Pill / Weight Chip */
+.badge.text-bg-light {
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  color: var(--lux-gold-light) !important;
+  border-color: var(--lux-gold-border) !important;
+}
+
+/* ==========================================================================
+   Alerts (Flash messages, warnings, prediction result banner)
+   ========================================================================== */
+.alert {
+  border-radius: var(--lux-radius);
+  border-width: 1px;
+  border-left-width: 4px;
+  padding: 1rem 1.2rem;
+  backdrop-filter: blur(8px);
+}
+
+.alert-success {
+  background-color: var(--lux-emerald-bg);
+  border-color: var(--lux-emerald-border);
+  border-left-color: #34d399;
+  color: #d1fae5;
+}
+
+.alert-primary {
+  background-color: var(--lux-sapphire-bg);
+  border-color: var(--lux-sapphire-border);
+  border-left-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.alert-warning {
+  background-color: var(--lux-amber-bg);
+  border-color: var(--lux-amber-border);
+  border-left-color: #fbbf24;
+  color: #fef3c7;
+}
+
+.alert-danger {
+  background-color: var(--lux-ruby-bg);
+  border-color: var(--lux-ruby-border);
+  border-left-color: #fb7185;
+  color: #ffe4e6;
+}
+
+.alert-info {
+  background-color: rgba(212, 175, 55, 0.1);
+  border-color: var(--lux-gold-border);
+  border-left-color: var(--lux-gold);
+  color: var(--lux-text);
+}
+
+/* ==========================================================================
+   Report Sheet & Footer
+   ========================================================================== */
+.lux-report-sheet {
+  background: linear-gradient(180deg, rgba(25, 29, 38, 0.96), rgba(18, 21, 27, 0.98));
+  border: 1px solid var(--lux-gold-border);
+  border-radius: var(--lux-radius);
+  padding: 2rem;
+  box-shadow: var(--lux-shadow);
+}
+
+.lux-footer {
+  border-top: 1px solid var(--lux-border);
+  background: rgba(15, 17, 21, 0.65);
+  color: var(--lux-text-muted);
+  font-size: 0.8rem;
+  padding: 1.1rem 0;
+}
+
+.text-secondary {
+  color: var(--lux-text-secondary) !important;
+}
+
+.text-gold {
+  color: var(--lux-gold-light) !important;
+}
+
+/* Auth Card */
+.lux-auth-card {
+  border: 1px solid var(--lux-gold-border);
+  box-shadow: var(--lux-shadow), var(--lux-shadow-gold);
+  position: relative;
+  overflow: hidden;
+}
+
+.lux-auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--lux-gold-dark), var(--lux-gold-light), var(--lux-gold-dark));
+}
+
+/* ==========================================================================
+   Print Styles (preserve crisp black-on-white reporting)
+   ========================================================================== */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body,
+  body.lux-body {
+    background: #fff !important;
+    background-image: none !important;
+    color: #111 !important;
+    font-size: 11px;
+  }
+
+  .container {
+    max-width: 100% !important;
+  }
+
+  .lux-report-sheet {
+    background: #fff !important;
+    color: #111 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .lux-report-sheet h1,
+  .lux-report-sheet .h4,
+  .lux-report-sheet p,
+  .lux-report-sheet div {
+    color: #111 !important;
+  }
+
+  .table,
+  .table > thead th,
+  .table > tbody td,
+  .table > tbody th {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #999 !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}

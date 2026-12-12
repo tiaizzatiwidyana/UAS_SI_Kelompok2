@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Mode Pengguna{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="lux-page-header">
+      <div>
+        <div class="lux-eyebrow">Simulasi Kelayakan Lokasi</div>
+        <h1 class="lux-page-title">Mode Pengguna</h1>
+        <p class="lux-page-subtitle">Nilai calon lokasi Anda. Tidak perlu mengisi bobot.</p>
+      </div>
+    </div>
+
+    {% if prediksi %}
+    <div class="alert alert-{{ WARNA[prediksi.kelas] }} mb-4">
+      <div class="small text-uppercase fw-semibold opacity-75 mb-1">{{ prediksi.nama }} diprediksi</div>
+      <div class="h3 lux-serif mb-2">{{ prediksi.kelas }}</div>
+      <div class="small">Model: <strong>{{ prediksi.model }}</strong> (F1-macro validasi <span class="lux-num">{{ '%.2f'|format(prediksi.f1) }}</span>).
+        Probabilitas kelas ini menurut model: <strong class="lux-num">{{ '%.0f'|format(prediksi.keyakinan * 100) }}%</strong>.
+        Hasil ini perkiraan, bukan jaminan.</div>
+    </div>
+    {% endif %}
+
+    {% if pesan %}
+      <div class="alert alert-warning">Prediksi belum tersedia. {{ pesan }}</div>
+    {% else %}
+    <div class="card mb-4">
+      <div class="card-header fw-semibold">Formulir Prediksi Lokasi</div>
+      <div class="card-body p-4">
+        <form method="post">
+          {{ csrf_field() }}
+          <div class="mb-3">
+            <label class="form-label" for="nama">Nama lokasi yang diuji</label>
+            <input class="form-control" id="nama" name="nama_lokasi_uji" maxlength="100" placeholder="Contoh: Kios Jl. Gajayana No. 12" value="{{ request.form.get('nama_lokasi_uji', '') }}" required>
+          </div>
+          {% for k in kriteria %}
+          <div class="mb-3">
+            <label class="form-label" for="k{{ k.id }}">{{ k.nama_kriteria }}</label>
+            <select class="form-select" id="k{{ k.id }}" name="k{{ k.id }}" required>
+              <option value="">-- pilih --</option>
+              {% for s in skala %}<option value="{{ s.skor }}" {{ 'selected' if request.form.get('k' ~ k.id) == s.skor|string }}>{{ s.skor }} - {{ s.keterangan }}</option>{% endfor %}
+            </select>
+            {% if k.jenis == 'cost' %}<div class="form-text">Skor tertinggi = paling mahal/ketat.</div>{% endif %}
+          </div>
+          {% endfor %}
+          <button class="btn btn-success w-100 py-2 mt-2">Prediksi kelayakan</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if riwayat %}
+    <div class="card">
+      <div class="card-header fw-semibold lux-serif fs-5">20 prediksi terakhir</div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Lokasi</th>
+              <th>Input</th>
+              <th>Hasil</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for r in riwayat %}
+            <tr>
+              <td class="small text-secondary lux-num text-nowrap">{{ r.waktu }}</td>
+              <td class="fw-medium">{{ r.nama_lokasi_uji }}</td>
+              <td class="small text-secondary">{{ r.input_json }}</td>
+              <td>
+                {% if r.hasil_prediksi in WARNA %}
+                  <span class="badge text-bg-{{ WARNA[r.hasil_prediksi] }}">{{ r.hasil_prediksi }}</span>
+                {% else %}
+                  <span class="fw-semibold">{{ r.hasil_prediksi }}</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

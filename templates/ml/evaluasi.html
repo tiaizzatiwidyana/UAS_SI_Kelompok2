@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Evaluasi ML{% endblock %}
+{% block content %}
+<div class="lux-page-header">
+  <div>
+    <div class="lux-eyebrow">Komparasi Algoritma</div>
+    <h1 class="lux-page-title">Evaluasi Machine Learning</h1>
+    <p class="lux-page-subtitle">Perbandingan performa MLP (Backpropagation) dan Decision Tree terhadap label Weighted Product.</p>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <form class="row g-2 align-items-center mb-3" method="get">
+      <div class="col-auto"><label class="col-form-label" for="rs">random_state</label></div>
+      <div class="col-auto"><input class="form-control" id="rs" type="number" min="0" max="4294967295" name="random_state" value="{{ seed }}" style="width:140px;"></div>
+      <div class="col-auto"><button class="btn btn-success">Latih &amp; evaluasi</button></div>
+      <div class="col-auto d-flex flex-wrap gap-1 align-items-center">
+        <span class="small text-secondary ms-md-2 me-1">Preset:</span>
+        {% for s in [42, 18, 85, 222, 16] %}<a class="btn btn-outline-secondary btn-sm" href="{{ url_for('ml.evaluasi_page', random_state=s) }}">{{ s }}</a>{% endfor %}
+      </div>
+    </form>
+    <div class="d-flex flex-wrap align-items-center gap-2 pt-2 border-top" style="border-color: var(--lux-border) !important;">
+      <span class="small text-secondary me-1">Dataset: <strong class="text-light">{{ n }}</strong> alternatif, label dari perhitungan WP saat ini.</span>
+      {% for k, v in distribusi.items() %}<span class="badge text-bg-{{ WARNA[k] }}">{{ k }}: {{ v }}</span>{% endfor %}
+    </div>
+  </div>
+</div>
+
+{% if pesan %}
+  <div class="alert alert-warning">{{ pesan }}</div>
+{% else %}
+  <div class="card mb-4">
+    <div class="card-header fw-semibold lux-serif fs-5">Perbandingan Model</div>
+    <div class="card-body">
+      <div class="table-responsive mb-2">
+        <table class="table table-sm table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Model</th>
+              {% for h in hasil %}<th>Akurasi {{ h.split }}</th><th>F1-macro {{ h.split }}</th>{% endfor %}
+              <th>F1-macro CV {{ lipat }}-fold</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for nama, skor in cv.items() %}
+            {% set idx = loop.index0 %}
+            <tr>
+              <td class="fw-semibold">
+                {{ nama }}
+                {% if nama == terbaik %}<span class="badge text-bg-success ms-1">Terbaik</span>{% endif %}
+              </td>
+              {% for h in hasil %}
+                <td class="lux-num">{{ '%.2f'|format(h.model[idx].akurasi * 100) }}%</td>
+                <td class="lux-num">{{ '%.3f'|format(h.model[idx].rata[2]) }}</td>
+              {% endfor %}
+              <td class="lux-num fw-bold text-gold">{{ '%.3f'|format(skor) }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="small text-secondary mt-3">Model terbaik dipilih dari F1-macro cross-validation. Label berasal dari WP, jadi metrik ini mengukur seberapa baik model meniru WP, bukan keberhasilan usaha di lapangan.
+        Mode Pengguna memakai random_state 42.</div>
+    </div>
+  </div>
+
+  {% for h in hasil %}
+  <div class="d-flex align-items-center justify-content-between mt-4 mb-3">
+    <h2 class="h5 lux-serif mb-0">Split {{ h.split }} <span class="small text-secondary fw-normal">({{ h.n_latih }} latih, {{ h.n_uji }} uji)</span></h2>
+  </div>
+  <div class="row g-3">
+    {% for m in h.model %}
+    <div class="col-xl-6">
+      <div class="card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h3 class="h6 mb-0 fw-semibold">{{ m.nama }}</h3>
+          <span class="badge text-bg-light border lux-num">Akurasi {{ '%.2f'|format(m.akurasi * 100) }}%</span>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive mb-3">
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr><th>Kelas</th><th>Precision</th><th>Recall</th><th>F1</th><th>Data uji</th></tr>
+              </thead>
+              <tbody>
+              {% for kelas, p, r, f1, sup in m.per_kelas %}
+                <tr>
+                  <td>{{ kelas }}</td>
+                  <td class="lux-num">{{ '%.3f'|format(p) }}</td>
+                  <td class="lux-num">{{ '%.3f'|format(r) }}</td>
+                  <td class="lux-num">{{ '%.3f'|format(f1) }}</td>
+                  <td class="lux-num">{{ sup }}</td>
+                </tr>
+              {% endfor %}
+                <tr class="fw-semibold" style="background: rgba(212,175,55,0.06);">
+                  <td class="text-gold">Rata-rata macro</td>
+                  {% for x in m.rata %}<td class="lux-num text-gold">{{ '%.3f'|format(x) }}</td>{% endfor %}
+                  <td class="lux-num text-gold">{{ h.n_uji }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="small fw-semibold text-secondary mb-2">Confusion Matrix (baris = aktual, kolom = prediksi)</div>
+          <div class="table-responsive">
+            <table class="table table-sm table-bordered text-center mb-0">
+              <thead><tr><th></th>{% for l in label %}<th class="small">{{ l }}</th>{% endfor %}</tr></thead>
+              <tbody>
+              {% for baris in m.cm %}
+                {% set i = loop.index0 %}
+                <tr>
+                  <th class="small text-start text-secondary">{{ label[i] }}</th>
+                  {% for v in baris %}<td class="lux-num {{ 'table-success' if loop.index0 == i }}">{{ v }}</td>{% endfor %}
+                </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
